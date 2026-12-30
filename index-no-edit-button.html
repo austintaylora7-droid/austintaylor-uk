@@ -38,9 +38,6 @@ nav.main{margin-left:auto;display:flex;align-items:center;gap:4px}
 nav.main a{text-decoration:none;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:var(--muted);
   padding:12px 12px;min-height:44px;display:flex;align-items:center}
 nav.main a:hover,nav.main a.on{color:var(--ink)}
-.edit-btn{margin-left:10px;background:var(--accent);color:#fff;border:0;border-radius:999px;
-  padding:11px 20px;font-size:13px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;min-height:44px}
-.edit-btn:hover{background:#e82e36}
 
 /* ---------- hero ---------- */
 .hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
@@ -129,62 +126,6 @@ footer .badge img{width:128px;height:auto}
 .lb-prev{left:14px}.lb-next{right:14px}
 .lb-close{top:14px;right:14px;transform:none;font-size:22px}
 
-/* ---------- editor ---------- */
-.scrim{position:fixed;inset:0;background:rgba(5,5,6,.66);z-index:130;opacity:0;pointer-events:none;transition:opacity .25s}
-.scrim.open{opacity:1;pointer-events:auto}
-.editor{position:fixed;top:0;right:0;bottom:0;z-index:140;width:min(480px,100vw);background:var(--panel);
-  border-left:1px solid var(--line);transform:translateX(102%);transition:transform .32s cubic-bezier(.2,.7,.2,1);
-  display:flex;flex-direction:column}
-.editor.open{transform:none}
-.ed-head{display:flex;align-items:center;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line)}
-.ed-head h2{font-family:var(--display);font-weight:600;font-size:24px;letter-spacing:.01em}
-.ed-head .x{margin-left:auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);
-  background:transparent;color:var(--ink);font-size:19px}
-.ed-body{overflow-y:auto;padding:20px;flex:1}
-.ed-note{background:rgba(220,26,34,.13);border:1px solid rgba(220,26,34,.45);border-radius:12px;
-  padding:13px 15px;font-size:13.5px;line-height:1.55;color:#f4c6c8;margin-bottom:20px}
-.ed-body h3{font-size:12px;letter-spacing:.01em;text-transform:uppercase;color:var(--muted);margin:26px 0 12px}
-.ed-body h3:first-of-type{margin-top:0}
-.field{margin-bottom:14px}
-.field label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
-.field input[type=text],.field textarea,.field select{width:100%;background:var(--bg2);border:1px solid var(--line);
-  border-radius:10px;color:var(--ink);padding:12px 13px;font:inherit;font-size:15px;min-height:46px}
-.field textarea{min-height:74px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;min-height:46px;
-  padding:11px 18px;font-size:14px;font-weight:600;border:1px solid var(--line);background:var(--bg2);color:var(--ink);text-decoration:none}
-.btn:hover{border-color:var(--accent)}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-.btn.block{width:100%}
-.btnrow{display:flex;gap:10px;flex-wrap:wrap}
-.btnrow .btn{flex:1}
-.ed-photos{display:flex;flex-direction:column;gap:10px}
-.ed-photo{display:flex;gap:12px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:9px}
-.ed-photo img{width:58px;height:58px;object-fit:cover;border-radius:8px;flex:none}
-.ed-photo input{flex:1;min-width:0;background:transparent;border:0;color:var(--ink);font:inherit;font-size:14px;padding:10px 4px;min-height:44px}
-.ed-photo input:focus{outline:1px solid var(--accent);border-radius:6px}
-.ed-photo .ops{display:flex;gap:4px;flex:none}
-.ed-photo .ops button{width:38px;height:44px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:15px}
-.ed-photo .ops button.del:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.ed-photo{flex-wrap:wrap}
-.ed-photo select{flex:1 1 100%;background:var(--panel);border:1px solid var(--line);border-radius:9px;color:var(--ink);
-  font:inherit;font-size:13.5px;padding:10px;min-height:44px}
-.ed-photo .vid{flex:1 1 100%;font-size:12px;color:var(--muted)}
-.hidden{display:none!important}
-.steps{counter-reset:st;display:flex;flex-direction:column;gap:12px;font-size:14px;line-height:1.55;color:#ddd6c9}
-.steps li{list-style:none;position:relative;padding-left:40px}
-.steps li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:27px;height:27px;
-  border-radius:50%;background:var(--accent);color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
-.steps code{background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:1px 6px;font-size:13px}
-.ed-foot{padding:16px 20px calc(16px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));border-top:1px solid var(--line);
-  display:flex;gap:10px}
-.ed-foot .btn{flex:1}
-.toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
-  transform:translate(-50%,80px);z-index:200;background:var(--ink);color:#111;border-radius:999px;
-  padding:13px 22px;font-size:14px;font-weight:600;transition:transform .3s;max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
-
 @media(max-width:900px){
   .albums{grid-template-columns:repeat(2,1fr)}
   nav.main a{padding:12px 7px;font-size:12px}
@@ -196,13 +137,10 @@ footer .badge img{width:128px;height:auto}
 @media(max-width:640px){
   .brand span{display:none}
   nav.main a[data-nav="home"]{display:none}
-  .edit-btn{white-space:nowrap}
 }
 @media(max-width:560px){
   .albums{grid-template-columns:1fr}
   .album{aspect-ratio:16/10}
-  .edit-btn{padding:11px 15px}
-  .row2{grid-template-columns:1fr}
   .pager b{font-size:18px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -220,7 +158,6 @@ footer .badge img{width:128px;height:auto}
     <a href="#/" data-nav="home" id="navHome">Home</a>
     <a href="#/featured" data-nav="featured" id="navFeatured">Featured</a>
     <a href="#/albums" data-nav="albums" id="navAlbums">Albums</a>
-    <button class="edit-btn" id="openEditor" type="button">Edit site</button>
   </nav>
 </header>
 
@@ -241,105 +178,6 @@ footer .badge img{width:128px;height:auto}
   <button class="lb-btn lb-next" id="lbNext" aria-label="Next">&#8250;</button>
   <div class="lb-cap" id="lbCap"></div>
 </div>
-
-<div class="scrim" id="scrim"></div>
-<aside class="editor" id="editor" aria-label="Site editor" aria-hidden="true">
-  <div class="ed-head">
-    <h2>Edit your site</h2>
-    <button class="x" id="closeEditor" aria-label="Close editor">&times;</button>
-  </div>
-  <div class="ed-body">
-    <div class="ed-note"><b>Approved design — ready to publish.</b> Everything below is editable:
-      your name, menu labels, hero, section headings, footer, album titles, dates, credits, covers and order,
-      every photo and caption, and the Home and Featured pages. Edits here preview instantly; download the
-      content file to keep them. Once published, the same content is edited at
-      <b>austintaylor.uk/admin</b> and Publish updates the live site. Layout, colours and fonts stay as approved.</div>
-
-    <h3>Site text</h3>
-    <div class="field"><label for="fName">Your name</label><input type="text" id="fName"></div>
-    <div class="row2">
-      <div class="field"><label for="fBrandSub">Under your name</label><input type="text" id="fBrandSub"></div>
-      <div class="field"><label for="fKicker">Hero line</label><input type="text" id="fKicker"></div>
-    </div>
-    <div class="field"><label for="fTag">Tagline (optional)</label><textarea id="fTag"></textarea></div>
-    <h3>Menu labels</h3>
-    <div class="row2">
-      <div class="field"><label for="fNavHome">Home label</label><input type="text" id="fNavHome"></div>
-      <div class="field"><label for="fNavFeatured">Featured label</label><input type="text" id="fNavFeatured"></div>
-    </div>
-    <div class="field"><label for="fNavAlbums">Albums label</label><input type="text" id="fNavAlbums"></div>
-    <h3>Section headings</h3>
-    <div class="row2">
-      <div class="field"><label for="fSelH">Selected heading</label><input type="text" id="fSelH"></div>
-      <div class="field"><label for="fSelA">…red word</label><input type="text" id="fSelA"></div>
-    </div>
-    <div class="field"><label for="fSelT">Selected intro</label><textarea id="fSelT"></textarea></div>
-    <div class="row2">
-      <div class="field"><label for="fAlbH">Albums heading</label><input type="text" id="fAlbH"></div>
-      <div class="field"><label for="fAlbA">…red word</label><input type="text" id="fAlbA"></div>
-    </div>
-    <div class="row2">
-      <div class="field"><label for="fAllH">All albums heading</label><input type="text" id="fAllH"></div>
-      <div class="field"><label for="fAllA">…red word</label><input type="text" id="fAllA"></div>
-    </div>
-    <div class="field"><label for="fAllT">All albums intro</label><textarea id="fAllT"></textarea></div>
-    <h3>Footer</h3>
-    <div class="field"><label for="fFootName">Footer name</label><input type="text" id="fFootName"></div>
-    <div class="field"><label for="fFoot">Footer line</label><input type="text" id="fFoot"></div>
-
-    <h3>Albums &amp; photos</h3>
-    <div class="field"><label for="fAlbum">Choose a page to edit</label><select id="fAlbum"></select></div>
-    <div class="row2" id="titleRow">
-      <div class="field"><label for="fTitle">Album title</label><input type="text" id="fTitle"></div>
-      <div class="field" id="dateField"><label for="fDate">Date</label><input type="text" id="fDate" placeholder="DD/MM/YYYY"></div>
-    </div>
-    <div class="field" id="creditField"><label for="fCredit">Credit lines (optional, one per line)</label><textarea id="fCredit"></textarea></div>
-    <div class="field" id="coverField"><label for="fCover">Cover / hero photo</label><select id="fCover"></select></div>
-    <div class="btnrow" id="albumOps">
-      <button class="btn" id="albumUp" type="button">↑ Move album up</button>
-      <button class="btn" id="albumDown" type="button">↓ Move album down</button>
-      <button class="btn" id="albumDel" type="button">Delete album</button>
-    </div>
-    <div style="height:14px"></div>
-    <div class="ed-photos" id="edPhotos"></div>
-    <div style="height:12px"></div>
-    <div class="btnrow">
-      <label class="btn" for="fAdd" style="cursor:pointer">+ Add photos</label>
-      <button class="btn" id="newAlbum" type="button">+ New album</button>
-    </div>
-    <input type="file" id="fAdd" accept="image/*" multiple hidden>
-
-    <h3>Keep your changes</h3>
-    <div class="btnrow">
-      <button class="btn primary" id="dlContent" type="button">Download content file</button>
-      <label class="btn" for="fImport" style="cursor:pointer">Import</label>
-    </div>
-    <input type="file" id="fImport" accept="application/json,.json" hidden>
-    <div style="height:10px"></div>
-    <button class="btn block" id="resetAll" type="button">Reset to approved design</button>
-
-    <h3>Publish to austintaylor.uk</h3>
-    <ol class="steps">
-      <li>Create a free <b>GitHub</b> repo called <code>austintaylor-uk</code> and upload the publish package
-        (site files, photos, fonts, <code>admin/</code> and the content file).</li>
-      <li>In <b>Cloudflare</b>, create a Pages project connected to that repo — no build command, output folder <code>/</code>.</li>
-      <li>Add custom domains <code>austintaylor.uk</code> and <code>www.austintaylor.uk</code> to the Pages project.
-        This replaces the current site; keep the old Worker until the new one loads.</li>
-      <li>Connect the <b>Decap CMS</b> GitHub login (OAuth) using the config below, then edit everything at
-        <code>austintaylor.uk/admin</code> — Publish commits to GitHub and Cloudflare redeploys automatically.</li>
-    </ol>
-    <div style="height:14px"></div>
-    <div class="btnrow">
-      <button class="btn" id="dlConfig" type="button">Download /admin config</button>
-      <button class="btn" id="dlAdmin" type="button">Download /admin page</button>
-    </div>
-  </div>
-  <div class="ed-foot">
-    <button class="btn" id="previewBtn" type="button">Preview</button>
-    <button class="btn primary" id="doneBtn" type="button">Done</button>
-  </div>
-</aside>
-<div class="toast" id="toast" role="status"></div>
 
 <script>
 var DEFAULT_SITE = {
@@ -375,13 +213,6 @@ function albumSlugs(){return PAGE_ORDER.filter(function(k){return PAGES[k] && ['
 function pageTitle(slug){var p=PAGES[slug];return (p&&p.texts&&p.texts[0])||slug}
 function coverOf(slug){var p=PAGES[slug];return p.hero||(p.items[0]&&p.items[0].img)||''}
 function totalPhotos(){return albumSlugs().reduce(function(n,s){return n+PAGES[s].items.length},0)}
-function pagesToContent(){
-  return {site:SITE, pages:PAGE_ORDER.filter(function(slug){return PAGES[slug]}).map(function(slug){
-    var p=PAGES[slug];
-    return {slug:slug, title:p.texts[0]||(slug==='home'?'Home':''), date:p.texts[1]||'',
-      credit:p.texts.slice(2).join('\n'), hero:p.hero||'', items:p.items};
-  })};
-}
 function applyContent(data){
   if(!data || !data.site) return false;
   SITE = Object.assign({}, DEFAULT_SITE, data.site);
@@ -558,7 +389,7 @@ document.addEventListener('keydown', function(e){
     if(e.key==='Escape') closeLb();
     else if(e.key==='ArrowLeft') step(-1);
     else if(e.key==='ArrowRight') step(1);
-  } else if(e.key==='Escape') closeEditorFn();
+  }
 });
 var touchX=null;
 lb.addEventListener('touchstart',function(e){touchX=e.touches[0].clientX},{passive:true});
@@ -567,284 +398,12 @@ lb.addEventListener('touchend',function(e){
   if(Math.abs(dx)>50) step(dx<0?1:-1); touchX=null;
 },{passive:true});
 
-/* ---------- editor ---------- */
-var editor=document.getElementById('editor'), scrim=document.getElementById('scrim');
-var editSlug='home';
-function toast(msg){
-  var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
-  clearTimeout(t._h); t._h=setTimeout(function(){t.classList.remove('show')},3200);
-}
-function openEditorFn(){
-  editor.classList.add('open'); scrim.classList.add('open');
-  editor.setAttribute('aria-hidden','false'); document.body.style.overflow='hidden';
-  fillEditor();
-}
-function closeEditorFn(){
-  editor.classList.remove('open'); scrim.classList.remove('open');
-  editor.setAttribute('aria-hidden','true');
-  if(!lb.classList.contains('open')) document.body.style.overflow='';
-}
-document.getElementById('openEditor').addEventListener('click', openEditorFn);
-document.getElementById('closeEditor').addEventListener('click', closeEditorFn);
-document.getElementById('doneBtn').addEventListener('click', function(){ closeEditorFn(); render(); toast('Updated — download the content file to keep these edits'); });
-document.getElementById('previewBtn').addEventListener('click', function(){ closeEditorFn(); render(); });
-scrim.addEventListener('click', closeEditorFn);
-
-var SITE_FIELDS = [['fName','name'],['fBrandSub','brandSub'],['fKicker','heroKicker'],['fTag','tagline'],
-  ['fNavHome','navHome'],['fNavFeatured','navFeatured'],['fNavAlbums','navAlbums'],
-  ['fSelH','selectedHeading'],['fSelA','selectedAccent'],['fSelT','selectedText'],
-  ['fAlbH','albumsHeading'],['fAlbA','albumsAccent'],['fAllH','allAlbumsHeading'],
-  ['fAllA','allAlbumsAccent'],['fAllT','allAlbumsText'],['fFootName','footerName'],['fFoot','footer']];
-function fillEditor(){
-  SITE_FIELDS.forEach(function(pair){
-    document.getElementById(pair[0]).value = SITE[pair[1]] || '';
-  });
-  var sel = document.getElementById('fAlbum');
-  sel.innerHTML = '';
-  ['home','featured'].concat(albumSlugs()).forEach(function(slug){
-    if(!PAGES[slug]) return;
-    var o=document.createElement('option'); o.value=slug;
-    o.textContent = slug==='home' ? 'Home page' : (slug==='featured' ? 'Featured page' : pageTitle(slug));
-    sel.appendChild(o);
-  });
-  if(!PAGES[editSlug]) editSlug='home';
-  sel.value = editSlug;
-  fillAlbumFields();
-}
-function fillAlbumFields(){
-  var p = PAGES[editSlug];
-  var isAlbum = ['home','featured'].indexOf(editSlug)<0;
-  document.getElementById('fTitle').value = p.texts[0]||'';
-  document.getElementById('fDate').value = p.texts[1]||'';
-  document.getElementById('fCredit').value = p.texts.slice(2).join('\n');
-  document.getElementById('titleRow').classList.toggle('hidden', editSlug==='home');
-  document.getElementById('dateField').classList.toggle('hidden', !isAlbum);
-  document.getElementById('creditField').classList.toggle('hidden', !isAlbum);
-  document.getElementById('albumOps').classList.toggle('hidden', !isAlbum);
-  var coverField = document.getElementById('coverField');
-  coverField.classList.toggle('hidden', editSlug==='featured');
-  if(editSlug!=='featured'){
-    var cover = document.getElementById('fCover');
-    var currentCover = editSlug==='home' ? SITE.heroImage : p.hero;
-    cover.innerHTML = '';
-    var seen = {};
-    [currentCover].concat(p.items.map(function(it){return it.img})).forEach(function(src){
-      if(!src || seen[src]) return; seen[src]=1;
-      var o=document.createElement('option'); o.value=src;
-      o.textContent = src===currentCover ? 'Current cover' : 'Photo: '+src.split('/').pop();
-      cover.appendChild(o);
-    });
-    cover.value = currentCover || '';
-  }
-  var wrap = document.getElementById('edPhotos');
-  wrap.innerHTML = '';
-  if(!p.items.length){
-    wrap.innerHTML = '<p style="color:var(--muted);font-size:14px">No photos yet — add some below.</p>';
-  }
-  p.items.forEach(function(it, idx){
-    var row=document.createElement('div'); row.className='ed-photo';
-    var linkOpts = '<option value="">Opens full-screen</option>' + albumSlugs().map(function(slug){
-      return '<option value="'+slug+'"'+(it.link===slug?' selected':'')+'>Opens album: '+esc(pageTitle(slug))+'</option>';
-    }).join('');
-    row.innerHTML = '<img src="'+it.img+'" alt="">'
-      + '<input type="text" value="'+esc(it.t)+'" placeholder="Caption (optional)" aria-label="Caption">'
-      + '<span class="ops"><button type="button" data-op="up" aria-label="Move up">↑</button>'
-      + '<button type="button" data-op="down" aria-label="Move down">↓</button>'
-      + '<button type="button" class="del" data-op="del" aria-label="Remove photo">✕</button></span>'
-      + (it.video ? '<span class="vid">Video — plays in the viewer; video ID is editable in /admin.</span>' : '')
-      + '<select aria-label="Photo opens">'+linkOpts+'</select>';
-    row.querySelector('input').addEventListener('input', function(e){ it.t = e.target.value; });
-    row.querySelector('select').addEventListener('change', function(e){ it.link = e.target.value || null; render(); });
-    row.querySelectorAll('button').forEach(function(btn){
-      btn.addEventListener('click', function(){
-        var op = btn.dataset.op, list = PAGES[editSlug].items;
-        if(op==='del') list.splice(idx,1);
-        else if(op==='up' && idx>0){ var t=list[idx-1]; list[idx-1]=list[idx]; list[idx]=t; }
-        else if(op==='down' && idx<list.length-1){ var t2=list[idx+1]; list[idx+1]=list[idx]; list[idx]=t2; }
-        fillAlbumFields(); render();
-      });
-    });
-    wrap.appendChild(row);
-  });
-}
-SITE_FIELDS.forEach(function(pair){
-  document.getElementById(pair[0]).addEventListener('input', function(e){
-    SITE[pair[1]] = e.target.value; render();
-  });
-});
-document.getElementById('fAlbum').addEventListener('change', function(e){
-  editSlug = e.target.value; fillAlbumFields();
-  location.hash = editSlug==='home' ? '#/' : '#/'+editSlug;
-});
-document.getElementById('fTitle').addEventListener('input', function(e){
-  PAGES[editSlug].texts[0] = e.target.value; render();
-});
-document.getElementById('fDate').addEventListener('input', function(e){
-  PAGES[editSlug].texts[1] = e.target.value; if(current===editSlug) render();
-});
-document.getElementById('fCredit').addEventListener('input', function(e){
-  var p = PAGES[editSlug];
-  p.texts = [p.texts[0]||'', p.texts[1]||''].concat(e.target.value.split('\n').filter(function(x){return x.trim()}));
-  if(current===editSlug) render();
-});
-document.getElementById('fCover').addEventListener('change', function(e){
-  if(editSlug==='home') SITE.heroImage = e.target.value;
-  else PAGES[editSlug].hero = e.target.value;
-  render();
-});
-function moveAlbum(dir){
-  var slugs = albumSlugs(), i = slugs.indexOf(editSlug), j = i+dir;
-  if(i<0 || j<0 || j>=slugs.length) return;
-  var a = PAGE_ORDER.indexOf(slugs[i]), b = PAGE_ORDER.indexOf(slugs[j]);
-  var t = PAGE_ORDER[a]; PAGE_ORDER[a] = PAGE_ORDER[b]; PAGE_ORDER[b] = t;
-  fillEditor(); render();
-  toast(pageTitle(editSlug)+' moved '+(dir<0?'up':'down'));
-}
-document.getElementById('albumUp').addEventListener('click', function(){ moveAlbum(-1); });
-document.getElementById('albumDown').addEventListener('click', function(){ moveAlbum(1); });
-document.getElementById('albumDel').addEventListener('click', function(){
-  if(['home','featured'].indexOf(editSlug)>=0) return;
-  var title = pageTitle(editSlug);
-  delete PAGES[editSlug];
-  PAGE_ORDER = PAGE_ORDER.filter(function(slug){return slug!==editSlug});
-  editSlug = 'home'; fillEditor(); location.hash = '#/'; render();
-  toast(title+' deleted — download the content file to keep this');
-});
-document.getElementById('fAdd').addEventListener('change', function(e){
-  var files = Array.prototype.slice.call(e.target.files||[]);
-  files.forEach(function(f){
-    var url = URL.createObjectURL(f);
-    var img = new Image();
-    img.onload = function(){
-      PAGES[editSlug].items.unshift({t:'', img:url, w:img.naturalWidth, h:img.naturalHeight, link:null, added:f.name});
-      fillAlbumFields(); render();
-    };
-    img.src = url;
-  });
-  if(files.length) toast(files.length+' photo'+(files.length>1?'s':'')+' added to '+pageTitle(editSlug)+' (preview)');
-  e.target.value='';
-});
-document.getElementById('newAlbum').addEventListener('click', function(){
-  var title = 'New album', slug='new-album', n=2;
-  while(PAGES[slug]){ slug='new-album-'+n; n++; }
-  PAGES[slug] = {texts:[title, new Date().toLocaleDateString('en-GB')], hero:null, items:[]};
-  PAGE_ORDER.push(slug);
-  editSlug = slug; fillEditor(); location.hash = '#/'+slug;
-  toast('New album created — rename it and add photos');
-});
-function download(name, text, type){
-  var a=document.createElement('a');
-  a.href=URL.createObjectURL(new Blob([text],{type:type||'application/json'}));
-  a.download=name; document.body.appendChild(a); a.click(); a.remove();
-  setTimeout(function(){URL.revokeObjectURL(a.href)},4000);
-}
-document.getElementById('dlContent').addEventListener('click', function(){
-  download('content.json', JSON.stringify(pagesToContent(),null,2));
-  toast('content.json downloaded — it belongs in assets/content/ in the publish package');
-});
-document.getElementById('fImport').addEventListener('change', function(e){
-  var f=e.target.files&&e.target.files[0]; if(!f) return;
-  var r=new FileReader();
-  r.onload=function(){
-    try{
-      var data=JSON.parse(r.result);
-      if(applyContent(data)){ editSlug='home'; fillEditor(); render(); toast('Content imported'); }
-      else toast('That file does not look like a content file');
-    }catch(err){ toast('Could not read that file'); }
-  };
-  r.readAsText(f); e.target.value='';
-});
-document.getElementById('resetAll').addEventListener('click', function(){
-  SITE=JSON.parse(JSON.stringify(DEFAULT_SITE));
-  PAGES=JSON.parse(JSON.stringify(DEFAULT_PAGES));
-  PAGE_ORDER=Object.keys(DEFAULT_PAGES);
-  editSlug='home'; fillEditor(); render(); toast('Reset to the approved design');
-});
-var DECAP_CONFIG = `# Decap CMS config for austintaylor.uk — this file lives at admin/config.yml
-# Before first use: replace YOUR-GITHUB-USERNAME with Austin's GitHub username
-# and set base_url/auth_endpoint to the GitHub OAuth worker (see README-PUBLISH.md).
-backend:
-  name: github
-  repo: YOUR-GITHUB-USERNAME/austintaylor-uk
-  branch: main
-  # base_url: https://YOUR-OAUTH-WORKER.workers.dev
-  # auth_endpoint: auth
-site_url: https://austintaylor.uk
-display_url: https://austintaylor.uk
-media_folder: "assets/img"
-public_folder: "/assets/img"
-collections:
-  - name: "content"
-    label: "Website content"
-    files:
-      - name: "content"
-        label: "Edit the whole site"
-        file: "assets/content/content.json"
-        fields:
-          - label: "Site text, menu, headings & footer"
-            name: "site"
-            widget: "object"
-            fields:
-              - { label: "Your name", name: "name", widget: "string" }
-              - { label: "Under your name", name: "brandSub", widget: "string", required: false }
-              - { label: "Hero line", name: "heroKicker", widget: "string", required: false }
-              - { label: "Hero photo (home page)", name: "heroImage", widget: "image" }
-              - { label: "Tagline (optional)", name: "tagline", widget: "text", required: false }
-              - { label: "Menu label: Home", name: "navHome", widget: "string" }
-              - { label: "Menu label: Featured", name: "navFeatured", widget: "string" }
-              - { label: "Menu label: Albums", name: "navAlbums", widget: "string" }
-              - { label: "Selected heading", name: "selectedHeading", widget: "string" }
-              - { label: "Selected heading — red word", name: "selectedAccent", widget: "string", required: false }
-              - { label: "Selected intro", name: "selectedText", widget: "text", required: false }
-              - { label: "Albums heading", name: "albumsHeading", widget: "string" }
-              - { label: "Albums heading — red word", name: "albumsAccent", widget: "string", required: false }
-              - { label: "All albums heading", name: "allAlbumsHeading", widget: "string" }
-              - { label: "All albums heading — red word", name: "allAlbumsAccent", widget: "string", required: false }
-              - { label: "All albums intro", name: "allAlbumsText", widget: "text", required: false }
-              - { label: "Footer name", name: "footerName", widget: "string" }
-              - { label: "Footer line", name: "footer", widget: "string" }
-          - label: "Pages & albums (drag to reorder albums; keep the home and featured entries)"
-            name: "pages"
-            widget: "list"
-            summary: "{{title}} ({{slug}})"
-            fields:
-              - { label: "Slug (web address — do not change existing ones)", name: "slug", widget: "string" }
-              - { label: "Title", name: "title", widget: "string" }
-              - { label: "Date", name: "date", widget: "string", required: false, hint: "DD/MM/YYYY" }
-              - { label: "Credit lines (optional, one per line)", name: "credit", widget: "text", required: false }
-              - { label: "Cover / hero photo", name: "hero", widget: "image", required: false }
-              - label: "Photos (add, remove, drag to reorder)"
-                name: "items"
-                widget: "list"
-                summary: "{{t}}"
-                fields:
-                  - { label: "Photo", name: "img", widget: "image" }
-                  - { label: "Caption", name: "t", widget: "string", required: false }
-                  - { label: "Opens album (slug, blank = full-screen)", name: "link", widget: "string", required: false }
-                  - { label: "Video ID (optional, Wix video)", name: "video", widget: "string", required: false }
-                  - { label: "Width px (optional)", name: "w", widget: "number", required: false, value_type: "int" }
-                  - { label: "Height px (optional)", name: "h", widget: "number", required: false, value_type: "int" }
-`;
-document.getElementById('dlConfig').addEventListener('click', function(){
-  download('config.yml', DECAP_CONFIG, 'text/yaml');
-  toast('config.yml downloaded — it belongs in the admin/ folder');
-});
-document.getElementById('dlAdmin').addEventListener('click', function(){
-  var admin = '<!doctype html>\n<html lang="en-GB"><head><meta charset="utf-8">'
-    + '<meta name="viewport" content="width=device-width, initial-scale=1">'
-    + '<title>Austin Taylor — Edit site</title></head><body>'
-    + '<scr' + 'ipt src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></scr' + 'ipt>'
-    + '</body></html>\n';
-  download('index.html', admin, 'text/html');
-  toast('Admin page downloaded — save it as admin/index.html');
-});
-
 window.addEventListener('hashchange', function(){ closeLb(); render(); });
 var rz; window.addEventListener('resize', function(){
   clearTimeout(rz); rz=setTimeout(function(){ if(cols()!==lastCols) render(); },160);
 });
 render();
-/* Published content: Decap CMS edits assets/content/content.json; fall back to the approved defaults above. */
+/* Content is edited privately at /admin via assets/content/content.json; fall back to the defaults above. */
 if(window.fetch){
   fetch('assets/content/content.json', {cache:'no-cache'})
     .then(function(r){ return r.ok ? r.json() : null; })
