@@ -15,7 +15,7 @@
     "albumsAccent": "albums",
     "allAlbumsHeading": "All",
     "allAlbumsAccent": "albums",
-    "allAlbumsText": "Every album from the current site, in one place.",
+    "allAlbumsText": "",
     "footerName": "Austin Taylor Photography UK",
     "footer": "© 2027 by Sonus Productions. Powered by and secured by Cloudflare, Inc."
   },
@@ -306,36 +306,28 @@
           "h": 4024
         },
         {
-          "img": "assets/img/23aa7c9b2b0445a3.jpg",
-          "t": "2025 Armed Forces Day",
-          "link": "2025-armed-forces-day",
+          "img": "/assets/img/3418894afd1f4ed2.jpg",
+          "t": "Astrophotography",
+          "link": "astrophotography",
           "video": "",
-          "w": 1210,
-          "h": 2151
+          "w": null,
+          "h": null
         },
         {
-          "img": "assets/img/d68d247515094954.jpg",
-          "t": "Swans",
-          "link": "",
-          "video": "2a5f54_d68d247515094954a2a8d63cbba1cdde",
-          "w": 1920,
-          "h": 1080
-        },
-        {
-          "img": "assets/img/03cb6d553e7e429e.jpg",
-          "t": "Stockholm",
-          "link": "stockholm",
+          "img": "/assets/img/80f15c5933d341b1.jpg",
+          "t": "New Forest",
+          "link": "new-forest",
           "video": "",
           "w": 4608,
           "h": 3456
         },
         {
-          "img": "assets/img/e025ecb9c59b4e6a.jpg",
+          "img": "/assets/img/52a7f682567347aa.jpg",
           "t": "Stockholm",
           "link": "stockholm",
           "video": "",
-          "w": 4521,
-          "h": 3391
+          "w": null,
+          "h": null
         },
         {
           "img": "assets/img/fd98eeffdd19455c.jpg",
@@ -344,14 +336,6 @@
           "video": "",
           "w": 4024,
           "h": 6048
-        },
-        {
-          "img": "assets/img/18d592c71e384465.jpg",
-          "t": "British Eagle NEO",
-          "link": "",
-          "video": "2a5f54_18d592c71e3844658e9c5bf3923758f3",
-          "w": 1920,
-          "h": 1080
         },
         {
           "img": "assets/img/7b454922e164464c.jpg",
@@ -394,12 +378,12 @@
           "h": 4571
         },
         {
-          "img": "assets/img/e2a9bd7903f64e6e.jpg",
+          "img": "/assets/img/25d060cc1ad94501.jpg",
           "t": "2025 Armed Forces Day",
           "link": "2025-armed-forces-day",
           "video": "",
-          "w": 4608,
-          "h": 3456
+          "w": null,
+          "h": null
         },
         {
           "img": "assets/img/ed679837cdc14c34.jpg",
@@ -408,14 +392,6 @@
           "video": "",
           "w": 3456,
           "h": 4608
-        },
-        {
-          "img": "assets/img/711bc2adc5824461.jpg",
-          "t": "Portraits",
-          "link": "portraits",
-          "video": "",
-          "w": 3378,
-          "h": 4507
         },
         {
           "img": "assets/img/4df93942d7134049.jpg",
@@ -432,30 +408,6 @@
           "video": "",
           "w": 4607,
           "h": 3455
-        },
-        {
-          "img": "assets/img/ed09d9df0a4d4cfe.jpg",
-          "t": "Stockholm",
-          "link": "stockholm",
-          "video": "",
-          "w": 4422,
-          "h": 3316
-        },
-        {
-          "img": "assets/img/9acb15a8a58442fd.jpg",
-          "t": "Ridgeback Motion",
-          "link": "",
-          "video": "2a5f54_9acb15a8a58442fd82f84f5e693beb6e",
-          "w": 1920,
-          "h": 1080
-        },
-        {
-          "img": "assets/img/2bd422a9145f4696.jpg",
-          "t": "",
-          "link": "",
-          "video": "",
-          "w": 3242,
-          "h": 4410
         }
       ]
     },
