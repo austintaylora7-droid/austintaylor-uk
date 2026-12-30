@@ -94,47 +94,6 @@
       ]
     },
     {
-      "slug": "alfie-connolly",
-      "title": "Alfie Connolly",
-      "date": "03/07/2025",
-      "credit": "",
-      "hero": "assets/img/hero-1d919f54be3c40ad.jpg",
-      "items": [
-        {
-          "img": "assets/img/3b75580dfa744531.jpg",
-          "t": "",
-          "link": "",
-          "video": "",
-          "w": 3456,
-          "h": 4608
-        },
-        {
-          "img": "assets/img/90142f12bdaf4890.jpg",
-          "t": "",
-          "link": "",
-          "video": "",
-          "w": 3456,
-          "h": 4608
-        },
-        {
-          "img": "assets/img/a5e5223e53714d3b.jpg",
-          "t": "",
-          "link": "",
-          "video": "",
-          "w": 2947,
-          "h": 3929
-        },
-        {
-          "img": "assets/img/1d919f54be3c40ad.jpg",
-          "t": "",
-          "link": "",
-          "video": "",
-          "w": 3456,
-          "h": 4608
-        }
-      ]
-    },
-    {
       "slug": "architecture",
       "title": "Architecture",
       "date": "26/10/2024",
