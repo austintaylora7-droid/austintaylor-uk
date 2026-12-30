@@ -1,9 +1,8 @@
-# Decap CMS config for austintaylor.uk — this file lives at admin/config.yml
-# Before first use: replace YOUR-GITHUB-USERNAME with Austin's GitHub username
-# and set base_url/auth_endpoint to the GitHub OAuth worker (see README-PUBLISH.md).
+# Sveltia CMS config for austintaylor.uk — this file lives at admin/config.yml
+# Sign in at /admin with a GitHub fine-grained token (Contents: read/write on this repo).
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/austintaylor-uk
+  repo: austintaylora7-droid/austintaylor-uk
   branch: main
   # base_url: https://YOUR-OAUTH-WORKER.workers.dev
   # auth_endpoint: auth
