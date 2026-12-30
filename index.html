@@ -7,7 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>Austin Taylor — Photography</title>
+<title>Austin Taylor</title>
 <meta name="description" content="Austin Taylor Photography — Portsmouth.">
 <style>
 @font-face{font-family:"SF Pro Text";src:url(assets/fonts/SF-Pro-Text-Light.woff2) format("woff2");font-weight:300;font-style:normal;font-display:swap}
@@ -354,7 +354,7 @@ function render(){
   document.getElementById('navAlbums').textContent = SITE.navAlbums || 'Albums';
   document.getElementById('footName').textContent = SITE.footerName || SITE.name;
   document.getElementById('footText').textContent = SITE.footer;
-  document.title = (current==='home' ? SITE.name+' — Photography' : (current==='albums' ? 'Albums' : pageTitle(current))+' | '+SITE.name);
+  document.title = current==='home' ? 'Austin Taylor' : (current==='albums' ? 'Albums' : pageTitle(current)) + ' | Austin Taylor';
   document.querySelectorAll('nav.main a').forEach(function(a){
     a.classList.toggle('on', a.dataset.nav===current || (a.dataset.nav==='albums' && albumSlugs().indexOf(current)>=0));
   });
