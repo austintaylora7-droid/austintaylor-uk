@@ -1,0 +1,64 @@
+# Decap CMS config for austintaylor.uk — this file lives at admin/config.yml
+# Before first use: replace YOUR-GITHUB-USERNAME with Austin's GitHub username
+# and set base_url/auth_endpoint to the GitHub OAuth worker (see README-PUBLISH.md).
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/austintaylor-uk
+  branch: main
+  # base_url: https://YOUR-OAUTH-WORKER.workers.dev
+  # auth_endpoint: auth
+site_url: https://austintaylor.uk
+display_url: https://austintaylor.uk
+media_folder: "assets/img"
+public_folder: "/assets/img"
+collections:
+  - name: "content"
+    label: "Website content"
+    files:
+      - name: "content"
+        label: "Edit the whole site"
+        file: "assets/content/content.json"
+        fields:
+          - label: "Site text, menu, headings & footer"
+            name: "site"
+            widget: "object"
+            fields:
+              - { label: "Your name", name: "name", widget: "string" }
+              - { label: "Under your name", name: "brandSub", widget: "string", required: false }
+              - { label: "Hero line", name: "heroKicker", widget: "string", required: false }
+              - { label: "Hero photo (home page)", name: "heroImage", widget: "image" }
+              - { label: "Tagline (optional)", name: "tagline", widget: "text", required: false }
+              - { label: "Menu label: Home", name: "navHome", widget: "string" }
+              - { label: "Menu label: Featured", name: "navFeatured", widget: "string" }
+              - { label: "Menu label: Albums", name: "navAlbums", widget: "string" }
+              - { label: "Selected heading", name: "selectedHeading", widget: "string" }
+              - { label: "Selected heading — red word", name: "selectedAccent", widget: "string", required: false }
+              - { label: "Selected intro", name: "selectedText", widget: "text", required: false }
+              - { label: "Albums heading", name: "albumsHeading", widget: "string" }
+              - { label: "Albums heading — red word", name: "albumsAccent", widget: "string", required: false }
+              - { label: "All albums heading", name: "allAlbumsHeading", widget: "string" }
+              - { label: "All albums heading — red word", name: "allAlbumsAccent", widget: "string", required: false }
+              - { label: "All albums intro", name: "allAlbumsText", widget: "text", required: false }
+              - { label: "Footer name", name: "footerName", widget: "string" }
+              - { label: "Footer line", name: "footer", widget: "string" }
+          - label: "Pages & albums (drag to reorder albums; keep the home and featured entries)"
+            name: "pages"
+            widget: "list"
+            summary: "{{title}} ({{slug}})"
+            fields:
+              - { label: "Slug (web address — do not change existing ones)", name: "slug", widget: "string" }
+              - { label: "Title", name: "title", widget: "string" }
+              - { label: "Date", name: "date", widget: "string", required: false, hint: "DD/MM/YYYY" }
+              - { label: "Credit lines (optional, one per line)", name: "credit", widget: "text", required: false }
+              - { label: "Cover / hero photo", name: "hero", widget: "image", required: false }
+              - label: "Photos (add, remove, drag to reorder)"
+                name: "items"
+                widget: "list"
+                summary: "{{t}}"
+                fields:
+                  - { label: "Photo", name: "img", widget: "image" }
+                  - { label: "Caption", name: "t", widget: "string", required: false }
+                  - { label: "Opens album (slug, blank = full-screen)", name: "link", widget: "string", required: false }
+                  - { label: "Video ID (optional, Wix video)", name: "video", widget: "string", required: false }
+                  - { label: "Width px (optional)", name: "w", widget: "number", required: false, value_type: "int" }
+                  - { label: "Height px (optional)", name: "h", widget: "number", required: false, value_type: "int" }
