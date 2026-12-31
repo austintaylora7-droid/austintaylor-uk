@@ -7,6 +7,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="512x512" href="favicon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="preload" as="image" href="assets/img/logo.png">
 <title>Austin Taylor</title>
 <meta name="description" content="Austin Taylor Photography — Portsmouth.">
 <style>
@@ -26,6 +27,36 @@ img{display:block;max-width:100%}
 button{font:inherit;cursor:pointer}
 a{color:inherit}
 ::selection{background:var(--accent);color:#fff}
+
+/* ---------- loading screen: fill up + shine sweep + spinning ring (3s, once) ---------- */
+#loader{position:fixed;inset:0;z-index:200;background:#050505;display:flex;align-items:center;justify-content:center;
+  transition:opacity .45s ease}
+#loader.done{opacity:0;pointer-events:none}
+.loader-wrap{position:relative;width:min(280px,72vw);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+.loader-ring{position:absolute;inset:0;width:100%;height:100%;animation:loader-spin 1.5s linear infinite}
+@keyframes loader-spin{to{transform:rotate(360deg)}}
+.loader-stack{position:relative;width:79%;height:79%;flex:none}
+.loader-logo{position:absolute;inset:0;
+  -webkit-mask-image:url(assets/img/logo.png);mask-image:url(assets/img/logo.png);
+  -webkit-mask-size:contain;mask-size:contain;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:center;mask-position:center}
+.loader-logo.grey{background:#3a3a3a}
+.loader-logo.red{background:var(--accent)}
+.loader-fill{position:absolute;inset:0;animation:loader-fill 3s both}
+@keyframes loader-fill{
+  0%{clip-path:inset(100% 0 0 0);animation-timing-function:cubic-bezier(.65,0,.3,1)}
+  45%,100%{clip-path:inset(0 0 0 0)}
+}
+.loader-shine{background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.9) 50%,rgba(255,255,255,0) 60%);
+  background-size:280% 100%;animation:loader-shine 3s both}
+@keyframes loader-shine{
+  0%,48%{background-position:125% 0;animation-timing-function:cubic-bezier(.5,0,.3,1)}
+  82%,100%{background-position:-25% 0}
+}
+@media(prefers-reduced-motion:reduce){
+  #loader{display:none}
+}
 
 /* ---------- header ---------- */
 header{position:fixed;inset:0 0 auto;z-index:60;display:flex;align-items:center;gap:18px;
@@ -151,6 +182,38 @@ footer .badge img{width:128px;height:auto}
 </style>
 </head>
 <body>
+<div id="loader" aria-hidden="true">
+  <div class="loader-wrap">
+    <svg class="loader-ring" viewBox="0 0 158 158" aria-hidden="true">
+      <circle cx="79" cy="79" r="76" fill="none" stroke="#262626" stroke-width="1.6"/>
+      <circle cx="79" cy="79" r="76" fill="none" stroke="#dc1a22" stroke-width="1.6"
+              stroke-linecap="round" stroke-dasharray="110 368" transform="rotate(-90 79 79)"/>
+    </svg>
+    <div class="loader-stack">
+      <span class="loader-logo grey"></span>
+      <span class="loader-fill">
+        <span class="loader-logo red"></span>
+        <span class="loader-logo loader-shine"></span>
+      </span>
+    </div>
+  </div>
+</div>
+<noscript><style>#loader{display:none}</style></noscript>
+<script>
+(function(){
+  var loader = document.getElementById('loader');
+  if(!loader) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    loader.remove(); return;
+  }
+  document.documentElement.style.overflow = 'hidden';
+  setTimeout(function(){ loader.classList.add('done'); }, 2550);
+  setTimeout(function(){
+    loader.remove();
+    document.documentElement.style.overflow = '';
+  }, 3000);
+})();
+</script>
 <header id="hdr">
   <a class="brand" href="#/">
     <img src="assets/img/logo.png" alt="">
