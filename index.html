@@ -55,7 +55,7 @@ a{color:inherit}
   82%,100%{background-position:-25% 0}
 }
 @media(prefers-reduced-motion:reduce){
-  #loader{display:none}
+  #loader,.sonus-loader{display:none}
 }
 
 /* ---------- header ---------- */
@@ -69,7 +69,7 @@ header.solid{background:rgba(13,13,15,.92);backdrop-filter:blur(12px);border-bot
 .brand small{display:block;font-size:10px;letter-spacing:.01em;color:var(--muted);text-transform:uppercase;margin-top:2px}
 nav.main{margin-left:auto;display:flex;align-items:center;gap:4px}
 nav.main a{text-decoration:none;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:var(--muted);
-  padding:12px 12px;min-height:44px;display:flex;align-items:center}
+  padding:12px 12px;min-height:44px;display:flex;align-items:center;position:relative}
 nav.main a:hover,nav.main a.on{color:var(--ink)}
 
 /* ---------- hero ---------- */
@@ -145,6 +145,138 @@ footer p{color:var(--muted);font-size:14px;line-height:1.6;max-width:40em}
 footer .badge{background:#fff;border-radius:10px;padding:8px 12px}
 footer .badge img{width:128px;height:auto}
 
+
+/* ---------- Sonus loading screen: coat of arms, grey filling red (3s) ---------- */
+.sonus-loader{position:fixed;inset:0;z-index:200;background:#050505;display:flex;align-items:center;justify-content:center;
+  padding:24px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.sonus-loader[hidden]{display:none}
+.sonus-loader.play{animation:sonus-loader-out 3s linear forwards}
+@keyframes sonus-loader-out{
+  0%,85%{opacity:1;visibility:visible}
+  100%{opacity:0;visibility:hidden;pointer-events:none}
+}
+.s-loader-wrap{position:relative;width:min(82vmin,560px);aspect-ratio:1/1;display:flex;align-items:center;justify-content:center}
+.s-loader-ring{position:absolute;inset:0;width:100%;height:100%}
+.sonus-loader.play .s-loader-ring{animation:loader-spin 1.5s linear infinite}
+.s-loader-stack{position:relative;width:63%;aspect-ratio:1200/1122;flex:none}
+.s-loader-stack img{position:absolute;inset:0;width:100%;height:100%}
+.s-loader-fill{position:absolute;inset:0}
+.sonus-loader.play .s-loader-fill{animation:loader-fill 3s forwards}
+.s-loader-shine{position:absolute;inset:0;
+  background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 60%);
+  background-size:280% 100%;background-position:125% 0;
+  -webkit-mask-size:100% 100%;mask-size:100% 100%;
+  -webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}
+.sonus-loader.play .s-loader-shine{animation:loader-shine 3s forwards;
+  -webkit-mask-image:url(assets/img/sonus/coat-of-arms.png);mask-image:url(assets/img/sonus/coat-of-arms.png)}
+nav.main a[data-nav="sonus"].on::after{content:"";position:absolute;left:12px;right:12px;bottom:6px;height:2px;background:var(--accent)}
+@media(max-width:900px){nav.main a[data-nav="sonus"].on::after{left:7px;right:7px}}
+
+/* ---------- Sonus page ---------- */
+.sonus section[id]{scroll-margin-top:76px}
+.sonus .hero>img{object-position:center 38%}
+.sonus .hero::after{background:linear-gradient(180deg,rgba(13,13,15,.42),rgba(13,13,15,.05) 40%,rgba(13,13,15,.92) 88%)}
+.sonus .hero-in{padding:120px clamp(16px,4vw,44px) clamp(36px,7vh,72px)}
+.sonus .hero .wordmark{width:min(280px,62vw);height:auto;margin-bottom:18px}
+.sonus .hero h1{font-weight:300;font-size:clamp(32px,5.2vw,62px);line-height:1.08;letter-spacing:.01em;max-width:14em}
+.sonus .hero h1 em{font-style:normal;font-weight:600;color:var(--accent)}
+.sonus .hero .tag{margin-top:16px;font-weight:300;font-size:clamp(15px,1.8vw,18px);color:#e8e2d6;max-width:36em;line-height:1.55}
+.sonus .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.sonus .btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-size:13px;font-weight:600;
+  letter-spacing:.01em;text-transform:uppercase;padding:14px 24px;min-height:48px;border-radius:999px;
+  border:1px solid rgba(244,241,234,.4);color:var(--ink);background:rgba(13,13,15,.35);transition:background .2s,border-color .2s}
+.sonus .btn:hover{border-color:var(--ink)}
+.sonus .btn.red{background:var(--accent);border-color:var(--accent);color:#fff}
+.sonus .btn.red:hover{background:#b9151d;border-color:#b9151d}
+.sonus .btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.sonus .hero-meta{display:flex;flex-wrap:wrap;gap:10px 34px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(244,241,234,.25);
+  font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;color:#fff}
+.sonus section.block{padding:clamp(44px,7vh,72px) clamp(16px,4vw,44px)}
+.sonus .sec-head{margin-bottom:30px}
+.sonus .sec-head h2{font-size:clamp(28px,3.8vw,42px)}
+.sonus .sec-head p{line-height:1.6}
+.sonus .tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sonus .tile{display:block;text-decoration:none;aspect-ratio:3/4}
+.sonus .tile img{height:100%;object-fit:cover}
+.sonus .tile:hover img,.sonus .tile:focus-visible img{transform:scale(1.05)}
+.sonus .tile .veil{background:linear-gradient(180deg,transparent 42%,rgba(10,10,12,.88))}
+.sonus .tile .veil span{font-size:19px}
+.sonus .tile .veil small{font-size:11px;font-weight:400;text-transform:uppercase;color:#f4c6c8;margin-top:6px;line-height:1.5}
+.sonus .tile .label{position:absolute;inset:auto 0 0;padding:40px 18px 16px;color:#fff;
+  background:linear-gradient(transparent,rgba(10,10,12,.85));transition:opacity .3s}
+.sonus .tile:hover .label,.sonus .tile:focus-visible .label{opacity:0}
+.sonus .tile .label h3{font-weight:600;font-size:19px;line-height:1.15;letter-spacing:.01em}
+.sonus .tile .n{position:absolute;top:14px;right:14px;background:rgba(13,13,15,.72);color:#fff;border-radius:999px;
+  padding:6px 12px;font-size:11px;letter-spacing:.01em;z-index:2}
+.sonus .split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:14px;align-items:stretch}
+.sonus .split .ph{position:relative;overflow:hidden;min-width:0;background:var(--bg2);min-height:340px}
+.sonus .split .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.sonus .split .ph.cover{aspect-ratio:1/1;min-height:0;align-self:center}
+.sonus .split .ph.cover img{object-fit:cover}
+.sonus .split .tx{display:flex;flex-direction:column;justify-content:center;padding:clamp(8px,2vw,28px) clamp(4px,2.5vw,36px)}
+.sonus .split .kicker{font-size:12px;letter-spacing:.01em;text-transform:uppercase;color:#f4c6c8;margin-bottom:14px}
+.sonus .split h2{font-weight:300;font-size:clamp(30px,4.2vw,46px);line-height:1.06;letter-spacing:.01em}
+.sonus .split h2 em{font-style:normal;font-weight:600;color:var(--accent)}
+.sonus .split p.lede{margin-top:16px;font-weight:300;font-size:clamp(16px,1.8vw,18px);color:#e8e2d6;line-height:1.55;max-width:30em}
+.sonus .split p.body{margin-top:14px;color:var(--muted);font-size:15px;line-height:1.65;max-width:34em}
+.sonus .split .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.sonus .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.sonus .card{display:block;text-decoration:none;background:var(--bg2)}
+.sonus .card .ph{position:relative;aspect-ratio:16/9;overflow:hidden}
+.sonus .card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
+.sonus .card:hover .ph img{transform:scale(1.05)}
+.sonus .card .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;
+  background:rgba(220,26,34,.88);display:flex;align-items:center;justify-content:center;pointer-events:none}
+.sonus .card .play::after{content:"";border-left:17px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+.sonus .card .tx{padding:16px 18px 20px}
+.sonus .card h3{font-weight:600;font-size:17px;line-height:1.25;letter-spacing:.01em}
+.sonus .card p{color:var(--muted);font-size:14px;line-height:1.55;margin-top:6px}
+.sonus .quote{border-top:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center}
+.sonus .quote .mark{color:var(--accent);font-size:48px;font-weight:600;line-height:.6;display:block;margin-bottom:26px}
+.sonus .quote blockquote{margin:0 auto;max-width:860px;font-weight:300;font-size:clamp(24px,3.8vw,40px);line-height:1.28;letter-spacing:.01em}
+.sonus .quote cite{display:block;margin-top:28px;font-style:normal;font-size:13px;letter-spacing:.01em;text-transform:uppercase;color:var(--muted)}
+.sonus .quote cite b{color:var(--ink);font-weight:600}
+.sonus .partners{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}
+.sonus .partners .chip{background:#fff;border-radius:12px;padding:16px 22px;display:flex;align-items:center;justify-content:center;min-height:84px}
+.sonus .partners img{max-height:52px;width:auto;max-width:190px;object-fit:contain}
+.sonus .team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:920px;margin:0 auto}
+.sonus .member{background:var(--bg2)}
+.sonus .member .ph{aspect-ratio:4/4.2;overflow:hidden;background:#000}
+.sonus .member .ph img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.sonus .member .tx{padding:22px 24px 26px}
+.sonus .member h3{font-weight:600;font-size:21px;letter-spacing:.01em}
+.sonus .member .role{color:var(--accent);font-size:12px;font-weight:600;letter-spacing:.01em;text-transform:uppercase;margin:8px 0 12px}
+.sonus .member p{color:var(--muted);font-size:15px;line-height:1.65}
+.sonus .wide{position:relative;overflow:hidden;margin-top:14px;min-height:320px;display:flex;align-items:flex-end}
+.sonus .wide>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.sonus .wide::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,rgba(10,10,12,.9))}
+.sonus .wide .in{position:relative;z-index:2;padding:28px}
+.sonus .wide h3{font-weight:300;font-size:clamp(24px,3.2vw,34px);line-height:1.12;letter-spacing:.01em}
+.sonus .wide h3 em{font-style:normal;font-weight:600;color:var(--accent)}
+.sonus .wide p{color:#e8e2d6;font-size:15px;line-height:1.6;margin-top:10px;max-width:44em}
+body.sonus footer .fbrand{font-size:24px}
+body.sonus footer p{max-width:44em}
+footer .socials{display:flex;gap:10px;align-items:center}
+footer .socials a{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;color:var(--muted);
+  text-decoration:none;transition:color .2s,border-color .2s}
+footer .socials a:hover,footer .socials a:focus-visible{color:var(--accent);border-color:var(--accent)}
+footer .socials svg{width:20px;height:20px;fill:currentColor;flex:none}
+footer .socials svg.stroke{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media(max-width:1000px){.sonus .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){
+  .sonus .split{grid-template-columns:minmax(0,1fr)}
+  .sonus .split .ph{min-height:0;aspect-ratio:16/10}
+  .sonus .split .ph.cover{aspect-ratio:1/1;max-width:520px;width:100%;margin:0 auto}
+  .sonus .split .tx{padding:10px 2px 4px}
+  .sonus .cards{grid-template-columns:minmax(0,1fr)}
+  .sonus .team{grid-template-columns:minmax(0,1fr);max-width:480px}
+}
+@media(max-width:640px){
+  .sonus .tiles{grid-template-columns:minmax(0,1fr)}
+  .sonus .tile{aspect-ratio:16/10}
+}
+
 /* ---------- lightbox ---------- */
 .lightbox{position:fixed;inset:0;z-index:120;background:#080809;display:none;flex-direction:column}
 .lightbox.open{display:flex}
@@ -196,19 +328,69 @@ footer .badge img{width:128px;height:auto}
     </div>
   </div>
 </div>
-<noscript><style>#loader{display:none}</style></noscript>
+<div class="sonus-loader" id="sonusLoader" role="status" aria-label="Loading Sonus" hidden>
+  <div class="s-loader-wrap" aria-hidden="true">
+    <svg class="s-loader-ring" viewBox="0 0 158 158">
+      <circle cx="79" cy="79" r="76" fill="none" stroke="#262626" stroke-width="1.6"/>
+      <circle cx="79" cy="79" r="76" fill="none" stroke="#dc1a22" stroke-width="1.6"
+              stroke-linecap="round" stroke-dasharray="110 368" transform="rotate(-90 79 79)"/>
+    </svg>
+    <div class="s-loader-stack">
+      <img data-src="assets/img/sonus/coat-of-arms-grey.png" alt="">
+      <div class="s-loader-fill">
+        <img data-src="assets/img/sonus/coat-of-arms.png" alt="">
+        <div class="s-loader-shine"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<noscript><style>#loader,.sonus-loader{display:none}</style></noscript>
 <script>
 (function(){
   var loader = document.getElementById('loader');
-  if(!loader) return;
-  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    loader.remove(); return;
+  var sonusLoader = document.getElementById('sonusLoader');
+  var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var sonusTimer = null;
+  function loadCoat(){
+    if(!sonusLoader) return;
+    sonusLoader.querySelectorAll('img[data-src]').forEach(function(img){
+      img.src = img.getAttribute('data-src'); img.removeAttribute('data-src');
+    });
   }
+  function stopSonus(){
+    if(!sonusLoader) return;
+    clearTimeout(sonusTimer);
+    sonusLoader.classList.remove('play');
+    sonusLoader.hidden = true;
+    document.documentElement.style.overflow = '';
+  }
+  function playSonus(){
+    if(!sonusLoader || reduced) return;
+    if(loader && loader.parentNode) loader.remove();
+    loadCoat();
+    clearTimeout(sonusTimer);
+    sonusLoader.hidden = false;
+    sonusLoader.classList.remove('play');
+    void sonusLoader.offsetWidth;
+    sonusLoader.classList.add('play');
+    document.documentElement.style.overflow = 'hidden';
+    sonusTimer = setTimeout(stopSonus, 3050);
+  }
+  window.__sonusLoader = { play: playSonus, stop: stopSonus, preload: loadCoat };
+  if(reduced){
+    if(loader) loader.remove();
+    if(sonusLoader) sonusLoader.remove();
+    window.__sonusLoader = { play: function(){}, stop: function(){}, preload: function(){} };
+    return;
+  }
+  /* Direct load of the Sonus page: coat of arms loader instead of the AT one. */
+  if(/^#\/?sonus\/?(\?.*)?$/.test(location.hash)){ playSonus(); return; }
+  if(!loader) return;
   document.documentElement.style.overflow = 'hidden';
   setTimeout(function(){ loader.classList.add('done'); }, 2550);
   setTimeout(function(){
-    loader.remove();
-    document.documentElement.style.overflow = '';
+    if(loader.parentNode) loader.remove();
+    if(!sonusLoader || sonusLoader.hidden) document.documentElement.style.overflow = '';
   }, 3000);
 })();
 </script>
@@ -221,6 +403,7 @@ footer .badge img{width:128px;height:auto}
     <a href="#/" data-nav="home" id="navHome">Home</a>
     <a href="#/featured" data-nav="featured" id="navFeatured">Featured</a>
     <a href="#/albums" data-nav="albums" id="navAlbums">Albums</a>
+    <a href="#/sonus" data-nav="sonus" id="navSonus">Sonus</a>
   </nav>
 </header>
 
@@ -231,7 +414,8 @@ footer .badge img{width:128px;height:auto}
     <div class="fbrand" id="footName">Austin Taylor Photography UK</div>
     <p id="footText"></p>
   </div>
-  <div class="badge"><img src="assets/img/badge.png" alt="As featured on The News, portsmouth.co.uk"></div>
+  <div class="badge" id="footBadge"><img src="assets/img/badge.png" alt="As featured on The News, portsmouth.co.uk"></div>
+  <div id="footSocials"></div>
 </footer>
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -252,6 +436,7 @@ var DEFAULT_SITE = {
   navHome: "Home",
   navFeatured: "Featured",
   navAlbums: "Albums",
+  navSonus: "Sonus",
   selectedHeading: "Selected",
   selectedAccent: "work",
   selectedText: "The front page of the current site, kept as you arranged it. Tap any photo to open its album.",
@@ -298,6 +483,7 @@ function route(){
   var h = location.hash.replace(/^#\/?/,'').split('?')[0];
   if(!h) return 'home';
   if(h==='albums') return 'albums';
+  if(h==='sonus') return 'sonus';
   if(h==='videography') return 'home';
   return PAGES[h] ? h : 'home';
 }
@@ -406,6 +592,204 @@ function renderPage(slug){
   layoutMasonry(document.getElementById('mPage'), p.items, slug==='featured');
 }
 
+var SONUS_SOCIALS = `<nav class="socials" aria-label="Social links">
+    <a href="https://www.youtube.com/@henryandaustin" target="_blank" rel="noopener" aria-label="H&amp;A Productions on YouTube">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.5v-7L15.8 12Z"/></svg>
+    </a>
+    <a href="https://instagram.com/henryandaustin" target="_blank" rel="noopener" aria-label="H&amp;A Productions on Instagram">
+      <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".6" fill="currentColor" stroke="none"/></svg>
+    </a>
+    <a href="https://open.spotify.com/show/47CMCGCuy23YNeHcStu0nk?si=eA_vN8pnQyirqJSvpOsjEw" target="_blank" rel="noopener" aria-label="Don’t Tell the Teacher on Spotify">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+    </a>
+    <a href="https://podcasts.apple.com/us/podcast/dont-tell-the-teacher/id1832081482" target="_blank" rel="noopener" aria-label="Don’t Tell the Teacher on Apple Podcasts">
+      <svg class="stroke" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="2.1" fill="currentColor" stroke="none"/><path d="M12 12.6v6.2"/><path d="M8.1 5.4a5.6 5.6 0 0 0 0 7.9M15.9 5.4a5.6 5.6 0 0 1 0 7.9"/><path d="M5.6 2.9a9.2 9.2 0 0 0 0 12.9M18.4 2.9a9.2 9.2 0 0 1 0 12.9"/></svg>
+    </a>
+  </nav>`;
+function renderSonus(){
+  app.innerHTML = '<div class="sonus">' + `  <!-- ---------- hero ---------- -->
+  <div class="hero">
+    <img src="assets/img/sonus/hero.jpg" alt="Henry and Austin being filmed during an outdoor interview">
+    <div class="hero-in">
+      <img class="wordmark" src="assets/img/sonus/sonus-wordmark.png" alt="SONUS">
+      <h1>The founding fathers of <em>youth media</em>.</h1>
+      <p class="tag">Sonus Productions is youth-led media production: political interviews, music videos, podcasts and photography, made by young people, for young people.</p>
+      <div class="hero-cta">
+        <a class="btn red" href="#/sonus" data-scroll="ha-productions">H&amp;A Productions</a>
+        <a class="btn" href="#/sonus" data-scroll="dont-tell-the-teacher">Don’t Tell the Teacher</a>
+        <a class="btn" href="#/sonus" data-scroll="the-team">The team</a>
+      </div>
+      <div class="hero-meta">
+        <span>Political interviews</span>
+        <span>Music videos</span>
+        <span>Podcasts</span>
+        <span>Photography</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ---------- what we make ---------- -->
+  <section class="block" aria-labelledby="make-h">
+    <div class="sec-head">
+      <h2 id="make-h">What we <em>make</em></h2>
+      <span class="count">04 strands</span>
+    </div>
+    <div class="tiles">
+      <a class="tile" href="#/sonus" data-scroll="the-team">
+        <span class="n">01</span>
+        <img src="assets/img/sonus/interview.jpg" alt="Henry and Austin interviewing Stephen Morgan MP in his office" loading="lazy">
+        <span class="label"><h3>Political interviews</h3></span>
+        <span class="veil"><span>Political interviews<small>Young people asking the questions, including the Minister for Early Education</small></span></span>
+      </a>
+      <a class="tile" href="#/sonus" data-scroll="ha-productions">
+        <span class="n">02</span>
+        <img src="assets/img/sonus/vid-5.jpg" alt="Never Gonna Give You Up parody music video thumbnail" loading="lazy">
+        <span class="label"><h3>Music videos</h3></span>
+        <span class="veil"><span>Music videos<small>Parodies and weird, wonderful entertainment on YouTube</small></span></span>
+      </a>
+      <a class="tile" href="#/sonus" data-scroll="dont-tell-the-teacher">
+        <span class="n">03</span>
+        <img src="assets/img/sonus/hosts.jpg" alt="Henry, Austin and Alfie recording the podcast in the studio" loading="lazy">
+        <span class="label"><h3>Podcasts</h3></span>
+        <span class="veil"><span>Podcasts<small>Don’t Tell the Teacher: literally no one asked for it</small></span></span>
+      </a>
+      <a class="tile" href="#/featured">
+        <span class="n">04</span>
+        <img src="assets/img/sonus/photo-6.jpg" alt="The Spinnaker Tower across Portsmouth harbour" loading="lazy">
+        <span class="label"><h3>Photography</h3></span>
+        <span class="veil"><span>Photography<small>AT Photos: see Featured and Albums</small></span></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ---------- H&A Productions ---------- -->
+  <section class="block" id="ha-productions" aria-labelledby="ha-h" style="padding-top:0">
+    <div class="split">
+      <div class="ph"><img src="assets/img/sonus/ha-teal.jpg" alt="Henry and Austin at a teal desk with a golden duck" loading="lazy"></div>
+      <div class="tx">
+        <p class="kicker">Henry &amp; Austin on YouTube</p>
+        <h2 id="ha-h">H&amp;A <em>Productions</em></h2>
+        <p class="lede">Weird and wonderful videos, available on YouTube.</p>
+        <p class="body">Henry and Austin’s channel, home to parody music videos, cooking chaos and the world’s spiciest chilli.</p>
+        <div class="cta">
+          <a class="btn red" href="https://www.youtube.com/@henryandaustin/featured" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2ZM9.8 15.5v-7L15.8 12Z"/></svg>
+            Take a peek</a>
+        </div>
+      </div>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://www.youtube.com/@henryandaustin/featured" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/sonus/vid-5.jpg" alt="Never Gonna Give You Up video thumbnail" loading="lazy"><span class="play"></span></div>
+        <div class="tx"><h3>Never Gonna Give You Up</h3><p>Rick Astley parody music video</p></div>
+      </a>
+      <a class="card" href="https://www.youtube.com/@henryandaustin/featured" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/sonus/vid-1.jpg" alt="Eating the world’s spiciest chilli video thumbnail" loading="lazy"><span class="play"></span></div>
+        <div class="tx"><h3>Eating the World’s Spiciest Chilli</h3><p>A decision that was regretted</p></div>
+      </a>
+      <a class="card" href="https://www.youtube.com/@henryandaustin/featured" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/sonus/vid-4.jpg" alt="Ghostbusters parody music video thumbnail" loading="lazy"><span class="play"></span></div>
+        <div class="tx"><h3>Ghostbusters</h3><p>Ray Parker Jr. parody music video</p></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ---------- Don't Tell the Teacher ---------- -->
+  <section class="block" id="dont-tell-the-teacher" aria-labelledby="dttt-h" style="padding-top:0">
+    <div class="split">
+      <div class="tx">
+        <p class="kicker">A Sonus Productions podcast</p>
+        <h2 id="dttt-h">Don’t Tell the <em>Teacher</em></h2>
+        <p class="lede">The podcast literally no one asked for.</p>
+        <p class="body">Hosted by Henry Russell, Austin Taylor and Alfie Connolly: school stories, told the way they actually happened.</p>
+        <div class="cta">
+          <a class="btn red" href="https://open.spotify.com/show/47CMCGCuy23YNeHcStu0nk" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>
+            Listen on Spotify</a>
+        </div>
+      </div>
+      <div class="ph cover"><img src="assets/img/sonus/dttt-cover.jpg" alt="Don’t Tell the Teacher podcast cover" loading="lazy"></div>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://open.spotify.com/show/47CMCGCuy23YNeHcStu0nk" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/sonus/trailer.jpg" alt="The three hosts recording the official trailer" loading="lazy"><span class="play"></span></div>
+        <div class="tx"><h3>Series 1: Official Trailer</h3><p>What you’ve let yourself in for</p></div>
+      </a>
+      <a class="card" href="https://open.spotify.com/show/47CMCGCuy23YNeHcStu0nk" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/sonus/ep1.jpg" alt="The three hosts recording episode 1, Story time" loading="lazy"><span class="play"></span></div>
+        <div class="tx"><h3>S1 EP1: Story time</h3><p>“He started ripping my clothes!”</p></div>
+      </a>
+      <a class="card" href="https://open.spotify.com/show/47CMCGCuy23YNeHcStu0nk" target="_blank" rel="noopener">
+        <div class="ph"><img src="assets/img/sonus/ep2.jpg" alt="The three hosts recording episode 2, 5 minutes remaining" loading="lazy"><span class="play"></span></div>
+        <div class="tx"><h3>S1 EP2: 5 minutes remaining</h3><p>Against the clock</p></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ---------- quote ---------- -->
+  <section class="block quote" aria-label="What others say">
+    <span class="mark" aria-hidden="true">“</span>
+    <blockquote>
+      You are inspirational role models for your generation.
+      <cite><b>Stephen Morgan MP</b>, Minister for Early Education</cite>
+    </blockquote>
+  </section>
+
+  <!-- ---------- working with ---------- -->
+  <section class="block" aria-labelledby="with-h">
+    <div class="sec-head">
+      <h2 id="with-h">Working <em>with</em></h2>
+      <span class="count">05 partners</span>
+    </div>
+    <div class="partners">
+      <span class="chip"><img src="assets/img/sonus/partner-portsmouth.png" alt="Portsmouth City Council" loading="lazy"></span>
+      <span class="chip"><img src="assets/img/sonus/partner-youthcabinet.png" alt="Youth Cabinet Portsmouth" loading="lazy"></span>
+      <span class="chip"><img src="assets/img/sonus/partner-beewell.png" alt="#Bee Well" loading="lazy"></span>
+      <span class="chip"><img src="assets/img/sonus/partner-unloc.png" alt="Unloc" loading="lazy"></span>
+      <span class="chip"><img src="assets/img/sonus/partner-stephenmorgan.png" alt="Stephen Morgan MP" loading="lazy"></span>
+    </div>
+  </section>
+
+  <!-- ---------- team ---------- -->
+  <section class="block" id="the-team" aria-labelledby="team-h" style="padding-top:0">
+    <div class="sec-head">
+      <h2 id="team-h">The <em>team</em></h2>
+    </div>
+    <div class="team">
+      <article class="member">
+        <div class="ph"><img src="assets/img/sonus/team-austin.jpg" alt="Portrait of Austin Taylor in a navy suit with a green tie" loading="lazy"></div>
+        <div class="tx">
+          <h3>Austin Taylor</h3>
+          <p class="role">Co-Founder and Director</p>
+          <p>Directs Sonus Productions and shoots the stills, the eye behind AT Photos and half of H&amp;A.</p>
+        </div>
+      </article>
+      <article class="member">
+        <div class="ph"><img src="assets/img/sonus/team-henry.jpg" alt="Portrait of Henry Russell in a suit with a blue shirt and striped tie" loading="lazy"></div>
+        <div class="tx">
+          <h3>Henry Russell</h3>
+          <p class="role">Co-Founder and Presenter</p>
+          <p>Co-founded Sonus with Austin and presents across the channel and the podcast, the other half of H&amp;A.</p>
+        </div>
+      </article>
+    </div>
+    <div class="wide">
+      <img src="assets/img/sonus/empower.jpg" alt="The Sonus team with the Lord Mayor at an Empower event" loading="lazy">
+      <div class="in">
+        <h3>Youth media, <em>taken seriously</em></h3>
+        <p>Sonus has filmed and interviewed in Parliament, at City Hall and across Portsmouth, working with the city council, Youth Cabinet and Stephen Morgan MP.</p>
+      </div>
+    </div>
+  </section>` + '</div>';
+  app.querySelectorAll('[data-scroll]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      e.preventDefault();
+      var t = document.getElementById(a.getAttribute('data-scroll'));
+      if(t) t.scrollIntoView({behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+    });
+  });
+}
+
 function render(){
   current = route();
   document.getElementById('brandName').textContent = SITE.name;
@@ -413,14 +797,19 @@ function render(){
   document.getElementById('navHome').textContent = SITE.navHome || 'Home';
   document.getElementById('navFeatured').textContent = SITE.navFeatured || 'Featured';
   document.getElementById('navAlbums').textContent = SITE.navAlbums || 'Albums';
+  document.getElementById('navSonus').textContent = SITE.navSonus || 'Sonus';
   document.getElementById('footName').textContent = SITE.footerName || SITE.name;
   document.getElementById('footText').textContent = SITE.footer;
-  document.title = current==='home' ? 'Austin Taylor' : (current==='albums' ? 'Albums' : pageTitle(current)) + ' | Austin Taylor';
+  document.title = current==='home' ? 'Austin Taylor' : (current==='albums' ? 'Albums' : current==='sonus' ? 'Sonus' : pageTitle(current)) + ' | Austin Taylor';
+  document.body.classList.toggle('sonus', current==='sonus');
+  document.getElementById('footBadge').style.display = current==='sonus' ? 'none' : '';
+  document.getElementById('footSocials').innerHTML = current==='sonus' ? SONUS_SOCIALS : '';
   document.querySelectorAll('nav.main a').forEach(function(a){
     a.classList.toggle('on', a.dataset.nav===current || (a.dataset.nav==='albums' && albumSlugs().indexOf(current)>=0));
   });
   if(current==='home') renderHome();
   else if(current==='albums') renderAlbums();
+  else if(current==='sonus') renderSonus();
   else renderPage(current);
   window.scrollTo(0,0);
   syncHeader();
@@ -461,9 +850,21 @@ lb.addEventListener('touchend',function(e){
   if(Math.abs(dx)>50) step(dx<0?1:-1); touchX=null;
 },{passive:true});
 
-window.addEventListener('hashchange', function(){ closeLb(); render(); });
+var prevRoute = route();
+window.addEventListener('hashchange', function(){
+  closeLb();
+  var next = route();
+  render();
+  if(next==='sonus' && prevRoute!=='sonus') window.__sonusLoader.play();
+  else if(next!=='sonus' && prevRoute==='sonus') window.__sonusLoader.stop();
+  prevRoute = next;
+});
+/* Warm the coat of arms images before the Sonus loader is needed. */
+['pointerenter','focus','touchstart'].forEach(function(ev){
+  document.getElementById('navSonus').addEventListener(ev, function(){ window.__sonusLoader.preload(); }, {passive:true});
+});
 var rz; window.addEventListener('resize', function(){
-  clearTimeout(rz); rz=setTimeout(function(){ if(cols()!==lastCols) render(); },160);
+  clearTimeout(rz); rz=setTimeout(function(){ if(current==='sonus'){ lastCols=cols(); return; } if(cols()!==lastCols) render(); },160);
 });
 render();
 /* Content is edited privately at /admin via assets/content/content.json; fall back to the defaults above. */
