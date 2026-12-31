@@ -815,6 +815,23 @@
       ]
     },
     {
+      "slug": "nore-barn-woods",
+      "title": "Nore Barn Woods",
+      "date": "28/12/2026",
+      "credit": "",
+      "hero": "assets/img/hero-e059e57a772ae077.jpg",
+      "items": [
+        {
+          "img": "assets/img/e059e57a772ae077.jpg",
+          "t": "",
+          "link": "",
+          "video": "",
+          "w": 7851,
+          "h": 5888
+        }
+      ]
+    },
+    {
       "slug": "parliament-watch",
       "title": "Parliament Watch",
       "date": "18/02/2025",
