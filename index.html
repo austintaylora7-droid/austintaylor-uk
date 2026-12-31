@@ -98,17 +98,15 @@ section.block{padding:clamp(44px,8vh,84px) clamp(16px,4vw,44px)}
 .mcol{flex:1 1 0;display:flex;flex-direction:column;gap:14px;min-width:0}
 .tile{position:relative;border:0;padding:0;background:var(--bg2);overflow:hidden;text-align:left;width:100%}
 .tile img{width:100%;height:auto;transition:transform .6s cubic-bezier(.2,.6,.2,1)}
-.tile:hover img{transform:scale(1.035)}
+.tile:hover img,.tile:focus-visible img{transform:scale(1.035)}
 .tile .veil{position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(10,10,12,.82));
   opacity:0;transition:opacity .3s;display:flex;align-items:flex-end;padding:18px}
-.tile:hover .veil,.tile:focus-visible .veil{opacity:1}
+.tile:hover .veil,.tile:focus-visible .veil,.tile:active .veil{opacity:1}
 .tile .veil span{color:#fff;font-family:var(--display);font-weight:600;font-size:23px;line-height:1.15;letter-spacing:.01em}
 .tile .veil small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.01em;text-transform:uppercase;color:#f4c6c8;margin-top:5px}
 .tile .play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;
   background:rgba(220,26,34,.88);display:flex;align-items:center;justify-content:center;pointer-events:none}
 .tile .play::after{content:"";border-left:19px solid #fff;border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
-.tile .cap{position:absolute;left:0;right:0;bottom:0;padding:26px 16px 12px;color:#fff;font-size:14px;font-weight:600;
-  background:linear-gradient(transparent,rgba(10,10,12,.78));pointer-events:none}
 
 /* albums index */
 .albums{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
@@ -311,7 +309,7 @@ function tileHTML(it, idx, showCap){
   if(it.link && PAGES[it.link]){
     inner += '<span class="veil"><span>'+esc(it.t||pageTitle(it.link))+'<small>View album</small></span></span>';
   } else if(showCap && it.t){
-    inner += '<span class="cap">'+esc(it.t)+'</span>';
+    inner += '<span class="veil"><span>'+esc(it.t)+'<small>'+(it.video?'Play video':'View photo')+'</small></span></span>';
   }
   return inner;
 }
