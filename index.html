@@ -469,6 +469,7 @@ function esc(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'
 function albumSlugs(){return PAGE_ORDER.filter(function(k){return PAGES[k] && ['home','featured'].indexOf(k)<0})}
 function pageTitle(slug){var p=PAGES[slug];return (p&&p.texts&&p.texts[0])||slug}
 function coverOf(slug){var p=PAGES[slug];return p.hero||(p.items[0]&&p.items[0].img)||''}
+function photoLabel(n){return n+(n===1?' photo':' photos')}
 function totalPhotos(){return albumSlugs().reduce(function(n,s){return n+PAGES[s].items.length},0)}
 function applyContent(data){
   if(!data || !data.site) return false;
@@ -559,7 +560,7 @@ function renderAlbumGrid(el){
     b.className = 'album'; b.type = 'button';
     b.setAttribute('aria-label', pageTitle(slug));
     b.innerHTML = '<img src="'+coverOf(slug)+'" alt="" loading="lazy">'
-      + '<span class="n">'+p.items.length+' photos</span>'
+      + '<span class="n">'+photoLabel(p.items.length)+'</span>'
       + '<span class="info"><h3>'+esc(pageTitle(slug))+'</h3>'
       + (p.texts[1] ? '<p>'+esc(p.texts[1])+'</p>' : '') + '</span>';
     b.addEventListener('click', function(){ location.hash = '#/'+slug; });
@@ -582,13 +583,13 @@ function renderPage(slug){
     html += '<section class="album-hero"><img src="'+p.hero+'" alt="">'
       + '<div class="in"><a class="back" href="#/albums">← All albums</a>'
       + '<h1>'+esc(p.texts[0]||'')+'</h1>'
-      + '<div class="meta">'+esc(p.texts[1]||'')+(p.texts[1]?' · ':'')+p.items.length+' photos</div>'
+      + '<div class="meta">'+esc(p.texts[1]||'')+(p.texts[1]?' · ':'')+photoLabel(p.items.length)+'</div>'
       + (p.texts.length>2 ? '<div class="credit">'+p.texts.slice(2).map(esc).join('<br>')+'</div>' : '')
       + '</div></section>';
   } else {
     html += '<section class="block" style="padding-top:130px;padding-bottom:6px"><div class="sec-head">'
       + '<h2>'+esc(p.texts[0]||slug)+'</h2>'
-      + '<span class="count">'+p.items.length+' photos'+'</span></div></section>';
+      + '<span class="count">'+photoLabel(p.items.length)+'</span></div></section>';
   }
   html += '<section class="block" style="padding-top:26px"><div class="masonry" id="mPage"></div></section>';
   var slugs = albumSlugs(), i = slugs.indexOf(slug);
